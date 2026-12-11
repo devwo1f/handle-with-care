@@ -57,3 +57,25 @@
     ? "Open this feature through a local web server to load the interactive game data."
     : "The interactive data could not load. Refresh the page to try again.";
 });
+
+// Light/dark switch. The <head> script already applied the saved choice or the device setting.
+(function () {
+  const root = document.documentElement, btn = document.getElementById("theme-toggle");
+  const label = () => {
+    const dark = root.getAttribute("data-theme") === "dark";
+    btn.querySelector(".tt-text").textContent = dark ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("hwc-theme", next); } catch (e) { /* private mode: the choice lasts this visit */ }
+    label();
+  });
+  // follow the device setting until the reader picks one
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("hwc-theme"); } catch (err) { /* ignore */ }
+    if (!saved) { root.setAttribute("data-theme", e.matches ? "dark" : "light"); label(); }
+  });
+  label();
+})();

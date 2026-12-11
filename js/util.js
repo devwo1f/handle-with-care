@@ -109,8 +109,9 @@
     return ans;
   };
 
-  // ---------- team logos (ESPN's resizing image server; light and dark versions)
-  HW.isDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // ---------- team logos (ESPN's resizing image server). In dark mode logos sit on a light chip,
+  // so the standard (light-background) version is used in both themes.
+  HW.isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
   HW.logoUrl = (team, px, dark) => {
     if (HW.localTeamIds?.has(team.id)) return `assets/teams/${team.id}.webp`;
     const src = dark && team.logo_dark ? team.logo_dark : team.logo;
@@ -126,14 +127,11 @@
     wrap.style.width = wrap.style.height = px + "px";
     const dot = () => { const k = document.createElement("span"); k.className = "logo-fallback"; k.textContent = team.abbr; wrap.replaceChildren(k); };
     if (!team.logo) { dot(); return wrap; }
-    const pic = document.createElement("picture");
-    const dark = document.createElement("source");
-    dark.media = "(prefers-color-scheme: dark)"; dark.srcset = HW.logoUrl(team, px, true);
     const img = document.createElement("img");
     img.src = HW.logoUrl(team, px, false); img.alt = ""; img.width = px; img.height = px;
     img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
     img.addEventListener("error", dot, { once: true });
-    pic.append(dark, img); wrap.appendChild(pic);
+    wrap.appendChild(img);
     return wrap;
   };
 

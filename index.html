@@ -17,13 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Handle With Care: Maryland's win probability at Minnesota, ending in a gold spike to 100% in the final seconds.">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t;try{t=localStorage.getItem("hwc-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <link rel="preload" href="assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261211d">
+<link rel="stylesheet" href="css/style.css?v=20261211f">
 </head>
 <body>
 <a class="skip" href="#story">Skip to the game story</a>
 
 <header class="masthead" id="top">
+  <div class="wrap theme-row"><button id="theme-toggle" class="theme-toggle" type="button"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg><span class="tt-text">Dark mode</span></button></div>
   <div class="wrap cover-inner">
     <div class="cover-text">
       <p class="kicker">NCAA women’s basketball <span>/</span> 2025–26</p>
@@ -153,6 +155,7 @@
           <div class="panel">
             <div class="panel-head">
               <h3>Shot locations</h3>
+              <div class="mini-transport"><button id="court-play" class="btn mini-play" type="button" aria-label="Play the game">▶ Play</button><span class="mini-clock" id="court-clock"></span></div>
               <div class="seg" role="radiogroup" aria-label="Shot view">
                 <button type="button" role="radio" aria-checked="true" data-view="dots">Shots</button>
                 <button type="button" role="radio" aria-checked="false" data-view="heat">Heat map</button>
@@ -227,11 +230,11 @@
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
 
 <script src="js/vendor/d3.v7.min.js"></script>
-<script src="js/util.js?v=20261211d"></script>
-<script src="js/wpchart.js?v=20261211d"></script>
-<script src="js/court.js?v=20261211d"></script>
-<script src="js/sections.js?v=20261211d"></script>
-<script src="js/replay.js?v=20261211d"></script>
-<script src="js/main.js?v=20261211d"></script>
+<script src="js/util.js?v=20261211f"></script>
+<script src="js/wpchart.js?v=20261211f"></script>
+<script src="js/court.js?v=20261211f"></script>
+<script src="js/sections.js?v=20261211f"></script>
+<script src="js/replay.js?v=20261211f"></script>
+<script src="js/main.js?v=20261211f"></script>
 </body>
 </html>

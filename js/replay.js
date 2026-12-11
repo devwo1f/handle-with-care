@@ -6,6 +6,7 @@
     const $ = (id) => document.getElementById(id);
     const teamSel = $("team-select"), gameSel = $("game-select"), quick = $("quick-picks");
     const slider = $("time-slider"), playBtn = $("play-btn"), timeLabel = $("time-label"), speedSel = $("speed-select");
+    const courtPlay = $("court-play"), courtClock = $("court-clock");   // a second play control beside the court
     const scoreEl = $("replay-score"), noteEl = $("replay-note"), feedEl = $("feed"), momentsEl = $("moments");
     const teams = summary.teams.slice().sort((a, b) => a.name.localeCompare(b.name));
     const gamesBy = d3.group(summary.games, (g) => g.team);
@@ -152,6 +153,7 @@
       const seconds = Math.ceil(boundary - state.t);
       const clock = e && e.t === state.t ? HW.clockText(e) : `${HW.periodName(period)} ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
       timeLabel.textContent = final ? "Final" : state.t === 0 ? "Tip-off" : clock;
+      if (courtClock) { const sc = e ? v.score(e) : [0, 0]; courtClock.textContent = `${timeLabel.textContent} · ${v.F.abbr} ${sc[0]}–${sc[1]} ${v.O.abbr}`; }
       if (!final) scoreEl.querySelector(".sb-clock").textContent = timeLabel.textContent;
       const wp = e ? v.wp(e) : (v.focusHome ? g.pregame_wp_home : 1 - g.pregame_wp_home);
       slider.setAttribute("aria-valuetext", `${timeLabel.textContent}. ${v.F.name} ${e ? v.score(e)[0] : 0}, ${v.O.name} ${e ? v.score(e)[1] : 0}. ${v.F.name} win chance ${HW.pctWords(wp)}.`);
@@ -195,15 +197,22 @@
       if (loading || !state.game) return;
       if (state.t >= state.game.total) setTime(0);
       state.playing = true; state.last = null;
-      playBtn.textContent = "❚❚ Pause"; playBtn.setAttribute("aria-label", "Pause");
+      playLabels(true);
       state.raf = requestAnimationFrame(tick);
     }
     function pause() {
       state.playing = false;
       cancelAnimationFrame(state.raf);
-      playBtn.textContent = "▶ Play"; playBtn.setAttribute("aria-label", "Play");
+      playLabels(false);
     }
-    playBtn.addEventListener("click", () => (state.playing ? pause() : play()));
+    function playLabels(playing) {
+      [playBtn, courtPlay].forEach((b) => {
+        if (!b) return;
+        b.textContent = playing ? "❚❚ Pause" : "▶ Play";
+        b.setAttribute("aria-label", playing ? "Pause the game" : "Play the game");
+      });
+    }
+    [playBtn, courtPlay].forEach((b) => b && b.addEventListener("click", () => (state.playing ? pause() : play())));
     slider.addEventListener("input", () => { pause(); setTime(+slider.value); });
     if (teamSel) teamSel.addEventListener("change", () => pickTeam(+teamSel.value));
     gameSel.addEventListener("change", () => load(state.team, +gameSel.value));
