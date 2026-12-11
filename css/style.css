@@ -243,7 +243,7 @@ select { font: inherit; font-size: 15px; color: var(--ink); background: var(--su
 .game-note { font-size: 14px; color: var(--ink-2); margin: 0; }
 .transport { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; flex-wrap: wrap; }
 .transport input[type=range] { flex: 1 1 260px; accent-color: var(--ink); height: 28px; }
-.time-label { font-variant-numeric: tabular-nums; font-size: 15px; min-width: 8ch; color: var(--ink-2); }
+.time-label { font-variant-numeric: tabular-nums; font-size: 15px; width: 5.8em; flex: none; white-space: nowrap; color: var(--ink-2); }
 .speed { font-size: 14px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
 .moments { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .moment { font: inherit; font-size: 13px; text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 6px 10px; cursor: pointer; max-width: 260px; }
@@ -380,7 +380,10 @@ table.data th { background: var(--band); }
   .theme-row + .cover-inner { padding-top: 14px; }
 }
 /* ---------- play control beside the court ---------- */
-.panel-head h3 { margin-right: auto; }
+/* fixed footprints: the button and clock must not move while the clock text changes width */
+.court-head { justify-content: flex-start; column-gap: 16px; }
+.court-head .seg { margin-left: auto; }
 .mini-transport { display: inline-flex; align-items: center; gap: 10px; }
-.mini-play { min-height: 34px; padding: 5px 12px; font-size: 14px; }
-.mini-clock { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-play { min-height: 34px; min-width: 92px; padding: 5px 12px; font-size: 14px; text-align: center; }
+.mini-clock { display: inline-block; min-width: 15.2em; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 680px) { .court-head .seg { margin-left: 0; } }
